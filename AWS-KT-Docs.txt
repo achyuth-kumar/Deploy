@@ -1,0 +1,206 @@
+kubectl get nodes
+
+
+kubectl create deployment nginx --image=nginx
+
+
+ 513  kubectl version
+  514  kubectl --version
+  515  kubectl get pods
+  516  kubectl get all
+  517  kubectl get services
+  518  kubectl get deployments
+  519  kubectl get pods
+  520  kubectl get all
+  521  kubectl --version
+  522  kubectl version
+  523  kubectl status
+  524  kubectl get all
+  525  kubectl get pods
+  526  kubectl get service
+  527  kubectl get services
+  528* kubectl create deployment nginx --image=ngi
+  529  kubectl get pods
+  530  kubectl get pods
+  531  kubectl get services
+  532  kubectl get all
+  533  kubectl get pods
+  534  kubectl get deployments
+  535  kubectl get service
+  536  kubectl describe pod nginx-7f8fbb96d-sww45
+  537  kubectl logs nginx-7f8fbb96d-sww45
+  538  kubectl get all
+  539  kubectl get pods
+  540  kubectl get pod
+  541  history
+
+kubectl port-forward svc/k8s-demo-service 8080:80 -n k8s-demo --address 0.0.0.0
+
+
+
+  502  kubectl get pods
+  503  kubectl get all
+  504  kubectl get services
+  505  kubectl get pods
+  506  kubectl get all
+  507  kubectl get pods
+  508  kubectl get services
+  509  kubectl get all
+  510  ls
+  511  cd k8s/
+  512  ls
+  513  cd ..
+  514  kubectl apply -k k8s/
+  515* kubectl get al
+  516  kubectl get pods
+  517  kubectl get all
+  518  kubectl scale deployment nginx --replicas=3
+  519  kubectl get all
+  520  kubectl get pods
+  521  kubectl get pods
+  522  kubectl delete pod nginx-7f8fbb96d-fdhz7
+  523  kubectl get all
+  524  kubectl get pods
+  525  kubectl get pods
+  526  kubectl port-forward svc/k8s-demo-service 8080:80 -n k8s-demo --address 0.0.0.0
+  527  history
+
+
+
+docker run -u 0 --privileged --name jenkins -it -d -p 8080:8080 -p 50000:50000 -v /var/run/docker.sock:/var/run/docker.sock -v $(which docker):/usr/bin/docker -v /home/jenkins_home:/var/jenkins_home jenkins/jenkins:latest
+
+
+---------------------------------------------------------------------------------------------------------------------
+
+docker run -u 0 --privileged --name jenkins -it -d -p 8080:8080 -p 50000:50000 \
+-v /var/run/docker.sock:/var/run/docker.sock \
+-v $(which docker):/usr/bin/docker \
+-v /home/jenkins_home:/var/jenkins_home \
+jenkins/jenkins:latest
+
+
+---------------------------------------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------------------------------------
+
+Jenkins initial setup is required. An admin user has been created and a password generated.
+[LF]> Please use the following password to proceed to installation:
+[LF]>
+[LF]> cb94af602b8f47ec9c94c4bd45fcf8bb
+[LF]>
+[LF]> This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------------------------
+Jenkins account :
+
+username : admin
+password : admin@123
+
+
+url : http://localhost:8080/
+
+
+Docker image : achyuthnayak773/Achyuth@123
+
+
+
+Jenkins setup commands : 
+
+docker stop jenkins && docker rm jenkins
+
+MSYS_NO_PATHCONV=1 docker run -u 0 --privileged --name jenkins -d   -p 8080:8080 -p 50000:50000   -v //./pipe/docker_engine:/var/run/docker.sock   -v jenkins_home:/var/jenkins_home   jenkins/jenkins:lts
+
+kubectl get deployments
+
+----------------------------------------------------------------------------------------------------------------------
+
+docker stop jenkins && docker rm jenkins
+  469   MSYS_NO_PATHCONV=1 docker run -u 0 --privileged --name jenkins -d   -p 8080:8080 -p 50000:50000   -v //./pipe/docker_engine:/var/run/docker.sock   -v jenkins_home:/var/jenkins_home   jenkins/jenkins:lts
+  470  kubectl get deployments
+  471  kubectl get pods
+  472  cd ..
+  473  kubectl get pods
+  474  cd
+  475  cd .kube/
+  476  ls
+  477  cat con`
+  478  cat config
+  479  kubectl get svc
+  480  cd
+  481  kubectl get svc
+  482  kubectl get deployments
+  483  cd
+  484  kubectl get service
+  485  kubectl get pods
+  486  cd
+  487  cd
+  488  cd .kube/
+  489  ls
+  490  code .
+  491  kubectl
+  492  kubectl get pods
+  493  kubectl get deployments
+  494  kubectl get svc
+  495  kubectl get svc
+  496  kubectl get pods
+  497  kubectl get services
+  498  kubectl get deployments
+  499  kubectl get all
+  500  cd
+  501  kubectl get pods
+  502  kubectl get services
+
+----------------------------------------------------------------------------------------------------------------------
+Steps to Deploy : 
+
+Create Genkins through CLI -> make changes in jenkins file (make sure the docker to point to internal port in Jenkins file) & update the same in config file inside (.kube directory) & update the same in Jenkins file in environment variable credentials & create pipeline & deploy the same in Jenkins & once done with deploy & then revert back the old config changes in the .kube directory.
+
+----------------------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------------------------
+K3D commands :
+
+wget -q -O - https://raw.githubusercontent.com/ran... | bash
+
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)..."
+
+chmod +x kubectl
+
+sudo mv kubectl /usr/local/bin
+
+kubectl version --client
+
+k3d cluster create mycluster
+
+k3d cluster list
+
+k3d node list
+
+docker ps
+
+k3d cluster stop mycluster
+
+k3d cluster start mycluster
+
+k3d cluster delete mycluster
+
+k3d cluster create multinode --agents 2 --servers 1
+
+k3d node create myagent --role agent --cluster multinode
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+ winpty kubectl exec -it nginx -- bash
+
+
+ kubectl create -f serviceManifest.yml
+
+
+----------------------------------------------------------------------------------------------------------------------

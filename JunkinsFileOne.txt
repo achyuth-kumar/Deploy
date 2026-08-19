@@ -1,0 +1,71 @@
+pipeline {
+    agent any
+
+    environment {
+        DOCKER_HOST = 'tcp://host.docker.internal:2375'
+        DOCKER_IMAGE_NAME = 'achyuthnayak773/nodeapp'
+        REGISTRY_CREDENTIALS_ID = 'dockerhublogin'
+        KUBECONFIG_CREDENTIALS_ID = 'kubernetes'
+        GIT_REPO_URL = 'https://github.com/achyuth-kumar/Practice_nodeapp.git'
+    }
+
+    stages {
+        stage('Setup Docker CLI') {
+            steps {
+                script {
+                    sh '''
+                        if ! command -v docker >/dev/null 2>&1; then
+                            echo "Docker CLI not found. Installing..."
+                            apt-get update && apt-get install -y docker.io
+                        else
+                            echo "Docker CLI is ready."
+                        fi
+                    '''
+                }
+            }
+        }
+
+        stage('Checkout Source') {
+            steps {
+                // Changed branch to 'main'
+                git branch: 'main', url: "${GIT_REPO_URL}"
+            }
+        }
+
+        stage('Build Image') {
+            steps {
+                script {
+                    dockerImage = docker.build("${DOCKER_IMAGE_NAME}:${BUILD_NUMBER}")
+                }
+            }
+        }
+
+        stage('Pushing Image') {
+            steps {
+                script {
+                    docker.withRegistry('https://registry.hub.docker.com', REGISTRY_CREDENTIALS_ID) {
+                        dockerImage.push("${BUILD_NUMBER}")
+                        dockerImage.push("latest")
+                    }
+                }
+            }
+        }
+
+        stage('Deploying App to Kubernetes') {
+            steps {
+                script {
+                    kubernetesDeploy(
+                        configs: 'deploymentservice.yml',
+                        kubeconfigId: KUBECONFIG_CREDENTIALS_ID
+                    )
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+    }
+}
